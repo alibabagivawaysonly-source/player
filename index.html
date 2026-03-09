@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Live Player</title>
+<script src="https://cdn.jsdelivr.net/npm/mpegts.js"></script>
+</head>
+
+<body style="margin:0;background:black">
+
+<video id="video" controls autoplay muted style="width:100%;height:100%"></video>
+
+<script>
+
+var video = document.getElementById('video');
+
+if (mpegts.getFeatureList().mseLivePlayback) {
+
+var player = mpegts.createPlayer({
+type: 'mpegts',
+url: 'http://s21tv.co/live/x4a6m5xtrp/n5bwywpfa3/333799.ts',
+isLive: true
+});
+
+player.attachMediaElement(video);
+player.load();
+player.play();
+
+}
+
+</script>
+
+</body>
+</html>
